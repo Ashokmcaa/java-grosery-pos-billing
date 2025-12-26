@@ -1,0 +1,22 @@
+================================
+          GROCERY MART
+    Your Neighborhood Store
+        123 Main Street
+         City - 560001
+         Ph: 9876543210
+================================
+Date: 25/12/06 22:32
+Bill No: 2512065210
+--------------------------------
+ITEM            QTY AMOUNT  
+--------------------------------
+OrangeFruit     2kg   600.00
+Rin Power       2pc    40.00
+COCOUNT OIL     2lt   800.00
+--------------------------------
+TOTAL:              1440.00
+================================
+           Thank You!
+          Visit Again!
+
+        --- CUT HERE ---

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.control.DatePicker?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="grocerybill.ui.PurchaseController">
+
+    <!-- Top: Title -->
+    <top>
+        <HBox style="-fx-padding:10;" alignment="CENTER_LEFT" spacing="10">
+            <Label text="Purchase Entry" style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Cancel" onAction="#handleCancel"/>
+        </HBox>
+    </top>
+
+    <!-- Center: Form + Table -->
+    <center>
+        <VBox spacing="10" style="-fx-padding:12;">
+            <!-- Purchase header: Supplier, Invoice, Date -->
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="20"/>
+                    <ColumnConstraints percentWidth="30"/>
+                    <ColumnConstraints percentWidth="20"/>
+                    <ColumnConstraints percentWidth="30"/>
+                </columnConstraints>
+
+                <Label text="Supplier:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtSupplier" promptText="Supplier name or select" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Invoice No:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtInvoiceNo" promptText="Invoice / Bill no" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Purchase Date:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dtpPurchaseDate" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Remarks:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtRemarks" promptText="Optional remarks" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+            </GridPane>
+
+            <!-- Add item row: barcode/name, qty, unit price, add button -->
+            <HBox spacing="8" style="-fx-padding:6; -fx-border-color: transparent #e0e0e0 #e0e0e0 transparent; -fx-border-width:0 0 1 0;">
+                <Label text="Barcode / Item:"/>
+                <TextField fx:id="txtBarcodeOrName" promptText="Scan or enter item name" HBox.hgrow="ALWAYS"/>
+                <Label text="Qty"/>
+                <TextField fx:id="txtItemQty" prefWidth="80" promptText="1"/>
+                <Label text="Rate"/>
+                <TextField fx:id="txtItemRate" prefWidth="100" promptText="0.00"/>
+                <Button text="Add" fx:id="btnAddItem" onAction="#handleAddItem"/>
+            </HBox>
+
+            <!-- Table: purchase items -->
+            <TableView fx:id="tblPurchaseItems" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="colPName" text="Product" prefWidth="240"/>
+                    <TableColumn fx:id="colPQty" text="Qty" prefWidth="80"/>
+                    <TableColumn fx:id="colPUnit" text="Unit" prefWidth="80"/>
+                    <TableColumn fx:id="colPPrice" text="Unit Price" prefWidth="100"/>
+                    <TableColumn fx:id="colPAmount" text="Amount" prefWidth="120"/>
+                    <TableColumn fx:id="colPAction" text="Action" prefWidth="80"/>
+                </columns>
+            </TableView>
+
+            <!-- Totals and actions -->
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label text="Total:"/>
+                <TextField fx:id="txtTotalAmount" editable="false" prefWidth="140"/>
+                <Button text="Remove Item" onAction="#handleRemoveItem"/>
+                <Button text="Save Purchase" fx:id="btnSave" onAction="#handleSavePurchase"/>
+                <Button text="Print" fx:id="btnPrint" onAction="#handlePrint"/>
+                <Button text="Cancel" onAction="#handleCancel"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <!-- Right: Quick info / summary -->
+    <right>
+        <VBox spacing="10" style="-fx-padding:12; -fx-pref-width:260;">
+            <Label text="Purchase Summary" style="-fx-font-weight:bold; -fx-font-size:14px;"/>
+            <GridPane hgap="8" vgap="8">
+                <Label text="Items Count:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="lblItemsCount" text="0" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Subtotal:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="lblSubtotal" text="0.00" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="GST:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="lblGST" text="0.00" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Grand Total:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <Label fx:id="lblGrandTotal" text="0.00" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+
+            <Label text="Supplier Details" style="-fx-font-weight:bold;"/>
+            <TextArea fx:id="txtSupplierDetails" editable="false" prefRowCount="6"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </right>
+</BorderPane>

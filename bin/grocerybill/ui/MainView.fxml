@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="grocerybill.ui.controllers.MainViewController"
+            prefWidth="1000" prefHeight="700"
+            style="-fx-background-color: #f5f7fa;">
+
+    <!-- Top Menu Bar -->
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="File">
+                    <MenuItem text="Exit"/>
+                </Menu>
+                <Menu text="Reports" fx:id="menuReports">
+                    <MenuItem text="Daily Reports" fx:id="menuDailyReports"/>
+                    <MenuItem text="Monthly Reports" fx:id="menuMonthlyReports"/>
+                    <MenuItem text="DateWise Reports" fx:id="menuDateWiseReports"/>
+                </Menu>
+                <Menu text="Help">
+                    <MenuItem text="About"/>
+                </Menu>
+            </MenuBar>
+            
+            <!-- Header -->
+            <HBox spacing="10" style="-fx-background-color: #2c3e50;">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <Label text="Grocery POS System" 
+                       style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Center Main Content -->
+    <center>
+        <SplitPane dividerPositions="0.5">
+            <!-- Left Side: Product Management -->
+            <VBox spacing="10" style="-fx-background-color: #ffffff; -fx-border-color: #e0e6ed; -fx-border-width: 0 1 0 0;">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+
+                <Label text="Product Management" style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #2c3e50;"/>
+                
+                <!-- Filters -->
+                <HBox spacing="10">
+                    <TextField fx:id="txtSearch" promptText="Search Product" prefWidth="150"
+                               style="-fx-background-color: #e6f2ff; -fx-border-color: #4da6ff; -fx-border-radius: 4; -fx-padding: 5;"/>
+                    <ComboBox fx:id="cmbCategory" promptText="Select Category" prefWidth="120"
+                              style="-fx-background-color: #e6f2ff; -fx-border-color: #4da6ff; -fx-border-radius: 4;"/>
+                    <ComboBox fx:id="cmbUnit" promptText="Select Unit" prefWidth="100"
+                              style="-fx-background-color: #e6f2ff; -fx-border-color: #4da6ff; -fx-border-radius: 4;"/>
+                    <Button text="Filter" fx:id="btnFilter" 
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 4; -fx-padding: 5 15;"/>
+                </HBox>
+
+                <!-- Product Table -->
+                <Label text="Available Products" style="-fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+                <TableView fx:id="tblProducts" prefHeight="300"
+                           style="-fx-border-color: #bdc3c7; -fx-border-radius: 4;">
+                    <columns>
+                        <TableColumn fx:id="colName" text="Product Name" prefWidth="150"/>
+                        <TableColumn fx:id="colProductPrice" text="Price" prefWidth="80"/>
+                        <TableColumn fx:id="colProductQty" text="Stock" prefWidth="80"/>
+                    </columns>
+                </TableView>
+
+                <!-- Product Action Buttons -->
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button text="Add Product" fx:id="btnAdd" 
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 4; -fx-padding: 8 15;"/>
+                    <Button text="Edit Product" fx:id="btnEdit" 
+                            style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 4; -fx-padding: 8 15;"/>
+                    <Button text="Delete Product" fx:id="btnDelete" 
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 4; -fx-padding: 8 15;"/>
+                </HBox>
+            </VBox>
+
+            <!-- Right Side: Billing -->
+            <VBox spacing="10" style="-fx-background-color: #ffffff;">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+
+                <Label text="Billing Section" style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #2c3e50;"/>
+                
+                <!-- Add Item Section -->
+                <VBox spacing="10" style="-fx-border-color: #d6e4ff; -fx-border-width: 1; -fx-border-radius: 6; -fx-padding: 15; -fx-background-color: #f8fbff;">
+                    <Label text="Add Item to Bill" style="-fx-font-weight: bold; -fx-text-fill: #2980b9;"/>
+                    
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Product:" style="-fx-font-weight: bold; -fx-min-width: 60; -fx-text-fill: #2c3e50;"/>
+                        <ComboBox fx:id="cmbProducts" promptText="Select Product" prefWidth="200"
+                                  style="-fx-background-color: #e6f2ff; -fx-border-color: #4da6ff; -fx-border-radius: 4;"/>
+                    </HBox>
+                    
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Barcode:" style="-fx-font-weight: bold; -fx-min-width: 60; -fx-text-fill: #2c3e50;"/>
+                        <TextField fx:id="txtBarcode" promptText="Enter barcode" prefWidth="120"
+                                   style="-fx-background-color: #e6f2ff; -fx-border-color: #4da6ff; -fx-border-radius: 4; -fx-padding: 5;"/>
+                    </HBox>
+                    
+                    <!-- Manual Price Entry Section -->
+                    <VBox spacing="5" style="-fx-border-color: #3498db; -fx-border-width: 1; -fx-border-radius: 6; -fx-padding: 12; -fx-background-color: #ebf5fb;">
+                        <Label text="Manual Price Entry (Optional)" style="-fx-font-weight: bold; -fx-text-fill: #2980b9;"/>
+                        
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Quantity:" style="-fx-font-weight: bold; -fx-min-width: 60; -fx-text-fill: #2c3e50;"/>
+                            <TextField fx:id="txtQuantity" text="1" promptText="Enter quantity" prefWidth="80"
+                                       style="-fx-background-color: #e6f2ff; -fx-border-color: #4da6ff; -fx-border-radius: 4; -fx-padding: 5;"/>
+                            <Label fx:id="lblUnit" text="Pcs" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        </HBox>
+                        
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Price:" style="-fx-font-weight: bold; -fx-min-width: 60; -fx-text-fill: #2c3e50;"/>
+                            <TextField fx:id="txtManualPrice" promptText="Enter price" prefWidth="100"
+                                       style="-fx-background-color: #e6f2ff; -fx-border-color: #4da6ff; -fx-border-radius: 4; -fx-padding: 5;"/>
+                            <Label text="₹" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        </HBox>
+                        
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Button text="Add to Bill" 
+                                    fx:id="btnAddItem" 
+                                    style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 4; -fx-padding: 8 15;"
+                                    prefWidth="120"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+                <!-- Bill Items Table -->
+                <Label text="Current Bill Items" style="-fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+                <TableView fx:id="tblItems" prefHeight="200"
+                           style="-fx-border-color: #bdc3c7; -fx-border-radius: 4;">
+                    <columns>
+                        <TableColumn fx:id="colProduct" text="Product" prefWidth="150"/>
+                        <TableColumn fx:id="colPrice" text="Price" prefWidth="80"/>
+                        <TableColumn fx:id="colQty" text="Qty" prefWidth="60"/>
+                        <TableColumn fx:id="colAmount" text="Amount" prefWidth="80"/>
+                    </columns>
+                </TableView>
+
+                <!-- Total Section -->
+                <VBox spacing="5" style="-fx-border-color: #f1c40f; -fx-border-width: 2; -fx-border-radius: 6; -fx-padding: 12; -fx-background-color: #fff8e1;">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Grand Total:" style="-fx-font-weight: bold; -fx-min-width: 100; -fx-text-fill: #2c3e50;"/>
+                        <TextField fx:id="txtGrandTotal" editable="false" prefWidth="150" 
+                                   style="-fx-font-weight: bold; -fx-background-color: #fff8e1; -fx-font-size: 18px; -fx-text-fill: #e74c3c; -fx-border-color: #f1c40f; -fx-border-radius: 4;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Action Buttons -->
+                <HBox spacing="15" alignment="CENTER">
+                    <Button text="Checkout &amp; Pay" 
+                            fx:id="btnCheckout" 
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-border-radius: 4; -fx-padding: 10 20;"
+                            prefWidth="160"/>
+                    <Button text="Print Invoice" 
+                            fx:id="btnPrintInvoice" 
+                            style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-border-radius: 4; -fx-padding: 10 20;"
+                            prefWidth="160"/>
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <!-- Bottom Status Bar -->
+    <bottom>
+        <HBox spacing="10" style="-fx-background-color: #e8f4fc; -fx-border-color: #bdc3c7; -fx-border-width: 1 0 0 0;">
+            <padding>
+                <Insets top="8" right="10" bottom="8" left="10"/>
+            </padding>
+            <Label text="Status:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <Label fx:id="lblStatus" text="Ready" style="-fx-text-fill: #2c3e50;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Grocery POS v1.0" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

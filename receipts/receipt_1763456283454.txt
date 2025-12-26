@@ -1,0 +1,34 @@
+           SUPERMART
+         Grocery Store
+       123 Main St, City
+         Ph: 9876543210
+     GSTIN: 07AABCU9603R1ZM
+================================
+Date: 18/11/2025 14:28:03
+Bill No: INV3472
+Cashier: POS01
+--------------------------------
+ITEM             QTY AMOUNT
+--------------------------------
+Apple              1 220.00
+--------------------------------
+Sub Total:             220.00
+GST @18%:               39.60
+--------------------------------
+TOTAL:                 259.60
+================================
+Payment: CASH
+Paid:                  259.60
+Change:                  0.00
+================================
+    Thank you for shopping!
+        Visit us again!
+********************************
+    ** TERMS & CONDITIONS **
+• Goods once sold will
+  not be taken back
+• Subject to jurisdiction
+• E. & O.E.
+
+
+        --- CUT HERE ---
